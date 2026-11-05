@@ -65,7 +65,7 @@ module.exports.authAdminPrivate = async (req, res, next) => {
 };
 
 module.exports.privateRouter = (req, res, next) => {
-  if (res.locals.role.CV_TEN == "Chủ Trọ") {
+  if (res.locals.role.CV_TEN == "Chủ trọ") {
     return next();
   }
   req.flash("error", "Không có quyền truy cập");

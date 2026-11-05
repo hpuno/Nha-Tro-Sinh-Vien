@@ -8,6 +8,7 @@ const PHAN_CONG = require("../../models/PHAN_CONG.model");
 const exportFileHelper = require("../../helper/exportFile.helper");
 const KHACH_THUE = require("../../models/KHACH_THUE.model");
 const fs = require("fs");
+const THUE_PHONG = require("../../models/THUE_PHONG.model");
 
 module.exports.index = async (req, res) => {
   try {
@@ -189,6 +190,17 @@ module.exports.detail = async (req, res) => {
 module.exports.delete = async (req, res) => {
   try {
     const id = req.params.id;
+
+    const thue_phong = await THUE_PHONG.findByID("NV_ID", id);
+
+    if (thue_phong.length > 0) {
+      req.flash(
+        "error",
+        "Hãy ủy quyền quản lý thuê phòng trước khi xóa nhân viên",
+      );
+      res.redirect(req.get("Referer"));
+      return;
+    }
 
     const phan_cong = await PHAN_CONG.FindByID(id);
     if (phan_cong.length > 0) {

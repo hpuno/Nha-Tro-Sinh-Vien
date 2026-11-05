@@ -114,7 +114,7 @@ module.exports.detailId = async (req, res) => {
 
     const [thue_phong] = await THUE_PHONG.SELECT_RENTAL("TP_ID", id);
 
-    let sddv = await SDDV.SELECT_ACTIVE("DV_ID", "P_ID", thue_phong.P_ID);
+    let sddv = await SDDV.SELECT_ACTIVE("DV_ID", "P_ID", thue_phong.P_ID, dayjs().format("MM/YYYY"));
     sddv = sddv.map((item) => item.DV_ID);
 
     if (sddv.length > 0) {
@@ -170,7 +170,7 @@ module.exports.service = async (req, res) => {
     }
 
     const dich_vu = await DICH_VU.SELECT_SERVICE(find, pagination);
-    let sddv = await SDDV.SELECT_ACTIVE("DV_ID", "P_ID", idRoom);
+    let sddv = await SDDV.SELECT_ACTIVE("DV_ID", "TP_ID", idRoom, dayjs().format("MM/YYYY"));
 
     if (sddv.length > 0) sddv = sddv.map((item) => item.DV_ID);
 
@@ -194,7 +194,7 @@ module.exports.serviceSignup = async (req, res) => {
   try {
     const P_ID = req.params["id_room"];
     const DV_ID = req.params["id_service"];
-    const SDDV_THANGNAM = dayjs().format("YYYY-MM-DD");
+    const SDDV_THANGNAM = dayjs().format("MM/YYYY");
 
     await SDDV.SIGNUP(SDDV_THANGNAM, P_ID, DV_ID);
 

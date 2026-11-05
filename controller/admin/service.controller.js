@@ -172,20 +172,26 @@ module.exports.deleteUseService = async (req, res) => {
 module.exports.createUseService = async (req, res) => {
   try {
     let sddv = [];
-    let idRoom = "";
+    let TP_ID = "";
+    const filterMounthYear = filterHelper.filterMounthYear();
+    const THANGNAM = req.query.THANGNAM || dayjs().format("MM/YYYY");
+    filterMounthYear.forEach((item) => { item.selected = item.value === THANGNAM; });
+
     const role = roleHelper.getRole(res.locals);
     const thue_phong = await THUE_PHONG.SELECT_ACTIVE(role);
 
-    if (req.query.idRoom) {
-      idRoom = req.query.idRoom;
-      sddv = await DICH_VU.SELECT_USE_SERVICE(idRoom);
+    if (req.query.TP_ID) {
+      TP_ID = req.query.TP_ID;
+      sddv = await DICH_VU.SELECT_USE_SERVICE(TP_ID, THANGNAM);
     }
 
     res.render("admin/page/service/use-service", {
       pageTitle: "Đăng ký dịch vụ",
-      thue_phong: thue_phong,
-      idRoom: idRoom,
-      sddv: sddv,
+      thue_phong,
+      TP_ID,
+      THANGNAM,
+      filterMounthYear,
+      sddv,
     });
   } catch (error) {
     console.log(error);
@@ -196,10 +202,13 @@ module.exports.createUseService = async (req, res) => {
 
 module.exports.createUseServicePost = async (req, res) => {
   try {
-    const { P_ID, DV_ID } = req.body;
-    const SDDV_THANGNAM = dayjs().format("YYYY-MM-DD");
+    const { TP_ID, DV_ID, THANGNAM } = req.body;
 
-    for (let i of DV_ID) await SDDV.SIGNUP(SDDV_THANGNAM, P_ID, i);
+    const services = Array.isArray(DV_ID) ? DV_ID : [DV_ID];
+
+    for (const id of services) {
+      await SDDV.SIGNUP(THANGNAM, TP_ID, id);
+    }
 
     req.flash("success", "Tạo mới thành công");
     res.redirect("/admin/service");

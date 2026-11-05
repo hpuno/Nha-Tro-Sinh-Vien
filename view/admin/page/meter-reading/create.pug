@@ -1,0 +1,74 @@
+extends ../../layout/default.pug
+include ../../mixin/search.pug
+include ../../mixin/filter-status.pug
+include ../../mixin/alert.pug
+
+block main-content
+    +successAlert(3000)
+    +errorAlert(3000)
+
+    div(class="container mt-10 w-[700px]")
+    
+        div(class="relative flex flex-col gap-4 px-6 shadow-n-800 shadow-xs px-4 py-8 rounded-md ") 
+            
+            form(action="/admin/meter-reading/create" enctype="multipart/form-data" method="post")  
+
+                div(class="grid grid-cols-2 gap-4 px-6")
+
+                    div(class="flex items-center col-span-2 gap-2 font-inter text-lg ") 
+                        i(class="fa-solid fa-gauge-high")
+                        span.text-n-800.font-semibold Ghi chỉ số điện nước
+                    
+                    .form-group
+
+                        .form-control_info.w-fit   
+                            label(for="TP_ID") #[span.text-red-500 * ]Phòng
+                            select(name="TP_ID" id="TP_ID" required)
+                                option(value="") Chọn phòng
+                                each item in thue_phong
+                                    option(value=item.TP_ID) #{item.P_TEN} - #{item.NT_TEN}
+
+                        .form-control_info                      
+                            label(for="GCS_NUOC") #[span.text-red-500 * ]Chỉ số nước (m #[sup 3])
+                            input(type="number" id="GCS_NUOC" min=0 name="GCS_NUOC" required)
+
+                        div(class="flex items-center gap-5 bg-n-50 border border-n-200 rounded-xl py-4  px-8 w-fit")
+                            
+                            div(class="h-20 w-20 border border-dashed border-n-500 bg-n-100 rounded-md")
+                                input(type="file" preview-image-create id="GCS_ANH_NUOC" name="GCS_ANH_NUOC" accept="image/*"  class="hidden")
+                                img(preview-create class="h-full w-full object-cover")
+                            
+                            div(class="flex flex-col gap-1")
+                                span(class="font-inter text-n-800 font-semibold text-sm") Ảnh chỉ số nước 
+                                span(class="font-inter text-n-500 text-xs") Tải lên ảnh minh chứng.
+                                label(for="GCS_ANH_NUOC" class="px-2 py-1 bg-white font-semibold text-p-700 font-inter text-xs border border-p-500 rounded-md w-fit") Chọn ảnh
+
+                    .form-group
+
+                        .form-control_info.w-fit
+                            label(for="THANGNAM") #[span.text-red-500 * ]Kỳ ghi chỉ số
+                            select(name="THANGNAM" id="THANGNAM" required)
+                                each item in filterMounthYear
+                                    if(item.value)
+                                        option(value=item.value selected=item.selected) #{item.name}
+
+                        .form-control_info                      
+                            label(for="GCS_DIEN") #[span.text-red-500 * ]Chỉ số điện (Kwh)
+                            input(type="number" id="GCS_DIEN" min=0 name="GCS_DIEN" required)
+
+                        div(class="flex items-center gap-5 bg-n-50 border border-n-200 rounded-xl py-4  px-8 w-fit")
+                            
+                            div(class="h-20 w-20 border border-dashed border-n-500 bg-n-100 rounded-md")
+                                input(type="file" preview-image id="GCS_ANH_DIEN" name="GCS_ANH_DIEN" accept="image/*"  class="hidden")
+                                img(preview class="h-full w-full object-cover")
+                            
+                            div(class="flex flex-col gap-1")
+                                span(class="font-inter text-n-800 font-semibold text-sm") Ảnh chỉ số điện
+                                span(class="font-inter text-n-500 text-xs") Tải lên ảnh minh chứng.
+                                label(for="GCS_ANH_DIEN" class="px-2 py-1 bg-white font-semibold text-p-700 font-inter text-xs border border-p-500 rounded-md w-fit") Chọn ảnh
+                            
+                div(class="flex items-center justify-end mt-10 gap-4") 
+                    a(href="/admin/meter-reading" class="btn-2 py-1 text-base bg-gray-500") Hủy
+                    button(type="submit" class="btn-2 py-1 text-base") Thêm mới
+                
+        

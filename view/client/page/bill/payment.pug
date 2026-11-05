@@ -1,0 +1,76 @@
+extends ../../layout/defaultUser.pug
+include ../../mixin/alert.pug
+include ../../mixin/search.pug
+include ../../mixin/filter-service.pug 
+include ../../mixin/pagination.pug
+
+block main
+    +errorAlert(3000)
+    +successAlert(3000)
+    
+    .mb-4
+      
+    
+        div(class="relative flex flex-col gap-4 px-6 shadow-n-800 shadow-xs px-4 py-8 rounded-md w-2xl") 
+            
+            div(class="grid grid-cols-2 gap-4 px-6")
+                div(class="flex items-center col-span-2 gap-2 font-inter text-lg ")
+                    i(class="fa-solid fa-file-invoice-dollar").text-p-500
+                    span.text-n-800.font-semibold Thông tin hóa đơn #{hoa_don.THANGNAM}
+
+                div(class="flex gap-4 px-4 col-span-2")
+                    if(hoa_don.P_ANH) 
+                        img(src=hoa_don.P_ANH alt=hoa_don.P_TEN class="h-25 w-25 object-cover rounded-xl")
+                    div(class="flex flex-col justify-center gap-1")
+                        div(class="font-inter")                    
+                            span(class="text-n-500 text-xs") Phòng
+                            h3(class="px-2 text-n-800 text-sm font-semibold") #{hoa_don.P_TEN} - #{hoa_don.NT_TEN}
+                        div(class="font-inter")                    
+                            span(class="text-n-500 text-xs") Ngày lập 
+                            h3(class="px-2 text-n-800 text-sm font-semibold") #{hoa_don.HD_NGAYLAP}
+                    
+
+                div(class="grid grid-cols-2 gap-4 px-6 mt-6").col-span-2
+                    div(class="col-span-2 flex items-center gap-2 mb-2 font-inter text-sm")
+                        i(class="fa-solid fa-table-columns").text-n-800
+                        span.text-n-800.font-semibold Thông tin chi tiết #{THANGNAM}
+
+                    div(class="col-span-2 flex flex-col gap-2 border-t border-r border-l border-n-200 rounded-t-xl overflow-hidden")
+                        div(class="grid grid-cols-3 py-2 px-8 bg-n-50 font-inter text-n-800 font-semibold text-sm")
+                            p Tên
+                            p Sử dụng
+                            p Giá tiền
+                        each item in cthd.CHI_TIET
+                            div(class="grid grid-cols-3 px-8 font-inter text-n-800 text-sm border-b border-n-200")
+                                p #{item.HD_TEN}
+                                p #{item.HD_SL}
+                                p.format-price #{item.HD_DONGIA}
+                            
+                        div(class="grid grid-cols-3 px-8 font-inter text-n-800 text-sm border-b border-n-200")
+                                p Khấu trừ
+                                p 
+                                p.format-price #{hoa_don.HD_KHAUTRU}
+                    
+                    div(class="col-span-2")
+                        div(class="flex justify-around bg-p-50 py-4")
+                            div(class="flex flex-col font-inter text-sm gap-2")
+                                span.font-semibold.text-n-800 Tổng tiền
+                                span.text-n-500.text-xs Đã bao gồm tất cả các khoản thu
+                            div(class="flex gap-2")
+                                span(class="font-inter text-p-700 text-lg font-semibold self-center format-price") #{hoa_don.HD_TONGTIEN}
+                                span(class="font-inter text-p-700 text-lg font-semibold self-center") VND
+                    
+            div(class="flex items-center justify-center mt-10 gap-4")
+                a(href="/bill" class="px-2 py-1 bg-gray-500 hover:bg-gray-700 text-gray-50 text-lg font-semibold rounded-md") Hủy
+                if(hoa_don.HD_TRANGTHAI == "Unpaid")
+                    a#payment(href="javascript:;") 
+                        div(class="flex items-center gap-2 px-2 py-1 bg-p-500 hover:bg-p-700 text-p-50 text-lg font-semibold rounded-md")
+                            i(class="fa-solid fa-wallet")
+                            span#payment Thanh toán
+                        
+    form(
+        action=checkoutURL
+        method="POST"
+        id="form-payment")
+        each value, field in checkoutFormfields
+            input(type="hidden" name=field value=value)

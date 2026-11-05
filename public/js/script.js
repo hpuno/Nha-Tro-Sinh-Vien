@@ -150,3 +150,12 @@ if (serviceSignup.length > 0) {
     });
   });
 }
+
+// #payment
+const payment = document.querySelector("#payment");
+if (payment) {
+  payment.addEventListener("click", () => {
+    const formPayment = document.querySelector("#form-payment");
+    formPayment.submit();
+  });
+}

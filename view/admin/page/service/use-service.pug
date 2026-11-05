@@ -11,35 +11,43 @@ block main-content
     
         div(class="relative flex flex-col gap-4 px-6 shadow-n-800 shadow-xs px-4 py-8 rounded-md ") 
             
-            form(action="/admin/service/create-use-service" method="post")  
-
+            form(action="/admin/service/create-use-service" method="get")
                 div(class="grid grid-cols-2 gap-4 px-6")
-
-                    div(class="flex items-center col-span-2 gap-2 font-inter text-lg ") 
+                    div(class="flex items-center col-span-2 gap-2 font-inter text-lg ")
                         i(class="fa-regular fa-clipboard")
                         span.text-n-800.font-semibold Thông tin đăng ký
 
                     .form-group
-                        .form-control_info          
-                            label(for="P_ID") #[span.text-red-500 * ]Phòng
-                            select#use_service_create(name="P_ID" required)
+                        .form-control_info
+                            label(for="TP_ID") #[span.text-red-500 * ]Phòng
+                            select#use_service_create(name="TP_ID" required)
                                 option(value="") Chọn phòng
                                 each item in thue_phong
-                                    option(value=item.P_ID selected=(item.P_ID==idRoom)) #{item.P_TEN} - #{item.NT_TEN}
+                                    option(value=item.TP_ID selected=(item.TP_ID == TP_ID)) #{item.P_TEN} - #{item.NT_TEN}
 
                     .form-group
+                        .form-control_info
+                            label(for="THANGNAM") #[span.text-red-500 * ]Kỳ đăng ký
+                            select(name="THANGNAM" id="THANGNAM" required)
+                                each item in filterMounthYear
+                                    if(item.value)
+                                        option(value=item.value selected=item.selected) #{item.name}
 
-                        .form-control_info 
-                            label(for="DV_ID") #[span.text-red-500 * ]Dịch vụ
+            if(TP_ID)
+                form(action="/admin/service/create-use-service" method="post")
+                    input(type="hidden" name="TP_ID" value=TP_ID)
+                    input(type="hidden" name="THANGNAM" value=THANGNAM)
+                    div(class="grid grid-cols-2 gap-4 px-6 mt-2")
+                        .form-control_info.col-span-2
+                            label(for="DV_ID") Dịch vụ chưa đăng ký trong kỳ #{THANGNAM}
                             if(sddv.length > 0)
                                 each item in sddv
                                     div(class="flex item-center gap-2 px-8")
                                         input(type="checkbox" id=item.DV_ID name="DV_ID" value=item.DV_ID)
                                         label(for=item.DV_ID).text-n-800.font-semibold #{item.DV_TEN}
-                            else 
-                                p Không tìm thấy dịch vụ
-                div(class="flex items-center justify-end mt-10 gap-4") 
-                    a(href="/admin/service" class="btn-2 py-1 text-base bg-gray-500") Hủy
-                    button(type="submit" class="btn-2 py-1 text-base") Thêm mới
-                
+                            else
+                                p Không tìm thấy dịch vụ chưa đăng ký trong kỳ này
+                    div(class="flex items-center justify-end mt-10 gap-4")
+                        a(href="/admin/service" class="btn-2 py-1 text-base bg-gray-500") Hủy
+                        button(type="submit" class="btn-2 py-1 text-base" disabled=(sddv.length === 0)) Thêm mới
         

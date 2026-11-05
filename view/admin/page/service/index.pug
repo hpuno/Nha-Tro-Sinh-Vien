@@ -70,16 +70,16 @@ block main-content
                             tr
                                 th Phòng trọ
                                 th Dịch vụ
-                                th Tháng năm
+                                th Kỳ
                                 th Trạng thái
                                 th Thao tác
 
                         tbody
                             each item in sddv
                                 tr 
-                                    td #{item.P_TEN}
+                                    td #{item.P_TEN} - #{item.NT_TEN} 
                                     td #{item.DV_TEN}
-                                    td #{item.SDDV_THANGNAM}
+                                    td #{item.THANGNAM}
                                     td 
                                         if(item.SDDV_TRANGTHAI == "active")
                                             a(href="javascript:;" class="px-2 py-1 font-inter text-xs bg-p-500 rounded-md text-p-50") active 
@@ -87,7 +87,7 @@ block main-content
                                             a(href="javascript:;" class="px-2 py-1 font-inter text-xs bg-red-500 rounded-md text-red-50") active 
 
                                     td.text-center
-                                        a(href="javascript:;"  button-delete-use-service idRoom=item.P_ID idService=item.DV_ID mouth-year=item.SDDV_THANGNAM)
+                                        a(href="javascript:;"  button-delete-use-service idRoom=item.TP_ID idService=item.DV_ID mouth-year=item.THANGNAM)
                                             i(class="fa-solid fa-trash text-red-700 hover:text-red-800 text-lg")                             
                                      
                                         

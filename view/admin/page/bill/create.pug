@@ -1,0 +1,80 @@
+extends ../../layout/default.pug
+include ../../mixin/search.pug
+include ../../mixin/filter-status.pug
+include ../../mixin/alert.pug
+
+block main-content
+    +successAlert(3000)
+    +errorAlert(3000)
+
+    div(class="container mt-10 w-[800px]")
+    
+        div(class="relative flex flex-col gap-4 px-6 shadow-n-800 shadow-xs px-4 py-8 rounded-md ") 
+            
+            form(action="/admin/bill/create" method="get")
+                div(class="grid grid-cols-2 gap-4 px-6")
+                    div(class="flex items-center col-span-2 gap-2 font-inter text-lg ")
+                        i(class="fa-solid fa-file-invoice-dollar").text-p-500
+                        span.text-n-800.font-semibold Lập hóa đơn
+
+                    .form-group
+                        .form-control_info
+                            label(for="TP_ID") #[span.text-red-500 * ]Phòng
+                            select(name="TP_ID" required).w-fit
+                                option(value="") Chọn phòng
+                                each item in thue_phong
+                                    option(value=item.TP_ID selected=(item.TP_ID == TP_ID)) #{item.P_TEN} - #{item.NT_TEN}
+
+                    .form-group
+                        .form-control_info
+                            label(for="THANGNAM") #[span.text-red-500 * ]Kỳ hóa đơn
+                            select(name="THANGNAM" id="THANGNAM" required).w-fit
+                                each item in filterMounthYear
+                                    if(item.value)
+                                        option(value=item.value selected=item.selected) #{item.name}
+
+                    div(class="col-span-2 flex justify-end")
+                        button(type="submit" class="btn-2 py-1 text-base") Xem chi tiết
+
+            if(TP_ID && danh_sach_hoa_don.length > 0)
+                form(action="/admin/bill/create" method="post")
+                    input(type="hidden" name="TP_ID" value=TP_ID)
+                    input(type="hidden" name="THANGNAM" value=THANGNAM)
+                    input(type="hidden" name="danh_sach_hoa_don" value=JSON.stringify(danh_sach_hoa_don))
+                    input(type="hidden" name="HD_TONGTIEN" value=totalPrice)
+                    
+                    div(class="grid grid-cols-2 gap-4 px-6") 
+                        .form-group
+                            .form-control_info.col-span-2.w-fit
+                                label(for="HD_KHAUTRU") Khấu trừ (VND)
+                                input(type="text" change-price-format format-price-input id="HD_KHAUTRU" name="HD_KHAUTRU" value="0" required)
+                     
+                    div(class="grid grid-cols-2 gap-4 px-6 mt-6")
+                        div(class="col-span-2 flex items-center gap-2 mb-2 font-inter text-sm")
+                            i(class="fa-solid fa-table-columns").text-n-800
+                            span.text-n-800.font-semibold Thông tin chi tiết kỳ #{THANGNAM}
+
+                       
+                        div(class="col-span-2 flex flex-col gap-2 border-t border-r border-l border-n-200 rounded-t-xl overflow-hidden")
+                            div(class="grid grid-cols-3 py-2 px-8 bg-n-50 font-inter text-n-800 font-semibold text-sm")
+                                p Tên
+                                p Sử dụng
+                                p Giá tiền
+                            each item in danh_sach_hoa_don
+                                div(class="grid grid-cols-3 px-8 font-inter text-n-800 text-sm border-b border-n-200")
+                                    p #{item.HD_TEN}
+                                    p #{item.HD_SL}
+                                    p.format-price #{item.HD_DONGIA}
+                        div(class="col-span-2")
+                            div(class="flex justify-around bg-p-50 py-4")
+                                div(class="flex flex-col font-inter text-sm gap-2")
+                                    span.font-semibold.text-n-800 Tổng tiền
+                                    span.text-n-500.text-xs Đã bao gồm tất cả các khoản thu
+                                div(class="flex gap-2")
+                                    span(class="font-inter text-p-700 text-lg font-semibold self-center format-price") #{totalPrice}
+                                    span(class="font-inter text-p-700 text-lg font-semibold self-center") VND
+                    div(class="flex items-center justify-end mt-10 gap-4")
+                        a(href="/admin/bill" class="btn-2 py-1 text-base bg-gray-500") Hủy
+                        button(type="submit" class="btn-2 py-1 text-base" disabled=(danh_sach_hoa_don.length === 0)) Thêm mới
+                
+        

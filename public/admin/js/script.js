@@ -26,6 +26,23 @@ if (changeStatus) {
   });
 }
 
+// change-paid
+const changePaid = document.querySelectorAll("[change-paid]");
+if (changePaid.length > 0) {
+  const formChangePaid = document.querySelector("#form-change-paid");
+  changePaid.forEach((item) => {
+    item.addEventListener("click", () => {
+      let id = item.getAttribute("id");
+
+      let path = formChangePaid.getAttribute("path");
+      path += `/${id}?_method=PATCH`;
+
+      formChangePaid.action = path;
+      formChangePaid.submit();
+    });
+  });
+}
+
 // form-change-status_rental
 const changeStatusRental = document.querySelectorAll("[change-status_rental]");
 if (changeStatusRental) {
@@ -124,6 +141,7 @@ if (previewImageCreate) {
   previewImageCreate.addEventListener("change", () => {
     const [file] = previewImageCreate.files;
     if (file) {
+      previewCreate.classList.remove("hidden");
       previewCreate.src = URL.createObjectURL(file);
     }
   });
@@ -260,10 +278,15 @@ if (select_TP_NGAY_KETTHUC) {
 const useServiceCreate = document.querySelector("#use_service_create");
 if (useServiceCreate) {
   let url = new URL(window.location.href);
+
   useServiceCreate.addEventListener("change", () => {
     const value = useServiceCreate.value;
-    if (value) url.searchParams.set("idRoom", value);
-    else url.searchParams.delete("idRoom");
+
+    if (value) {
+      url.searchParams.set("TP_ID", value);
+    } else {
+      url.searchParams.delete("TP_ID");
+    }
 
     window.location.href = url.href;
   });

@@ -48,24 +48,35 @@ module.exports.SELECT = async (find, pagination) => {
   const params = [];
   const conditions = [];
 
-  let q = `SELECT * FROM NHA_TRO`;
+  let q = `
+  SELECT 
+    NHA_TRO.*,
+    (
+      SELECT COUNT(*)
+      FROM PHONG
+      WHERE PHONG.NT_ID = NHA_TRO.NT_ID
+    ) AS COUNT_ROOM
+  FROM NHA_TRO`;
 
   if (find.search) {
     conditions.push("NT_TEN LIKE ?");
-    const search = `%${find.search}%`;
-    params.push(search);
+    params.push(`%${find.search}%`);
   }
 
   if (find.status) {
     conditions.push("NT_TRANGTHAI = ?");
     params.push(find.status);
   }
-  if (conditions.length > 0) q += "\nWHERE " + conditions.join(" AND ");
+
+  if (conditions.length > 0) {
+    q += "\nWHERE " + conditions.join(" AND ");
+  }
 
   q += `
     ORDER BY NT_ID DESC
     LIMIT ?
-    OFFSET ?`;
+    OFFSET ?
+  `;
 
   params.push(pagination.limit, pagination.offset);
 
@@ -76,7 +87,6 @@ module.exports.SELECT = async (find, pagination) => {
     throw error;
   }
 };
-
 module.exports.SELECT_ACTIVE = async () => {
   let q = `
   SELECT * FROM NHA_TRO
@@ -198,21 +208,6 @@ module.exports.SELECT_EXPORT_FILE = async (find) => {
 
   try {
     const [data] = await db.query(q, params);
-    return data;
-  } catch (error) {
-    throw error;
-  }
-};
-
-module.exports.COUNT_ROOM = async () => {
-  let q = `
-  SELECT COUNT(*) AS COUNT FROM NHA_TRO
-  JOIN phong ON PHONG.NT_ID = NHA_TRO.NT_ID
-  GROUP BY NHA_TRO.NT_ID
-  `;
-
-  try {
-    const [data] = await db.query(q);
     return data;
   } catch (error) {
     throw error;

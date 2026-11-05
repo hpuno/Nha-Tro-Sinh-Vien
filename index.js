@@ -28,6 +28,7 @@ app.use(express.static(`${__dirname}/public`));
 
 // body parser
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
 
 // method-override
 app.use(methodOverride("_method"));

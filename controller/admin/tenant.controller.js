@@ -165,6 +165,7 @@ module.exports.editPatch = async (req, res) => {
         KT_ID,
       );
       if (sdt.length != 0) {
+        console.log("trung so dien thoai", sdt);
         req.flash("error", "Thông bị bị trùng");
         res.redirect(req.get("Referer"));
         return;
@@ -178,6 +179,8 @@ module.exports.editPatch = async (req, res) => {
         KT_ID,
       );
       if (cccd.length != 0) {
+        console.log("trung can cuoc", cccd);
+
         req.flash("error", "Thông bị bị trùng");
         res.redirect(req.get("Referer"));
         return;
@@ -417,6 +420,7 @@ module.exports.rentalPost = async (req, res) => {
     req.flash("success", "Cập nhật thành công");
     res.redirect("/admin/tenant");
   } catch (error) {
+    console.log(error);
     console.log(error);
     req.flash("error", "Cập nhật thất bại");
     res.redirect("/admin/tenant");

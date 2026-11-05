@@ -20,16 +20,16 @@ block main-content
                         span.text-n-800.font-semibold Thông tin phòng trọ
 
                     .form-control_info.col-span-2
-                            div(class="flex items-center gap-5 bg-n-50 border border-n-200 rounded-xl py-4  px-8 w-fit")
-                                
-                                div(class="h-20 w-20 border border-dashed border-n-500 bg-n-100 rounded-md")
-                                    input(type="file" preview-image-create id="P_ANH" name="P_ANH" accept="image/*" class="hidden")
-                                    img(src=phong.P_ANH preview-create class=`h-full w-full object-cover ${phong.P_ANH?"":"hidden"}`)
-                                
-                                div(class="flex flex-col gap-1")
-                                    span(class="font-inter text-n-800 font-semibold text-sm") Ảnh phòng trọ 
-                                    span(class="font-inter text-n-500 text-xs") Tải lên ảnh phòng trọ.
-                                    label(for="P_ANH" class="px-2 py-1 bg-white font-semibold text-p-700 font-inter text-xs border border-p-500 rounded-md w-fit") Chọn ảnh
+                        div(class="flex items-center gap-5 bg-n-50 border border-n-200 rounded-xl py-4  px-8 w-fit")
+                            
+                            div(class="h-20 w-20 border border-dashed border-n-500 bg-n-100 rounded-md")
+                                input(type="file" preview-image-create id="P_ANH" name="P_ANH" accept="image/*" class="hidden")
+                                img(src=phong.P_ANH preview-create class=`h-full w-full object-cover ${phong.P_ANH?"":"hidden"}`)
+                            
+                            div(class="flex flex-col gap-1")
+                                span(class="font-inter text-n-800 font-semibold text-sm") Ảnh phòng trọ 
+                                span(class="font-inter text-n-500 text-xs") Tải lên ảnh phòng trọ.
+                                label(for="P_ANH" class="px-2 py-1 bg-white font-semibold text-p-700 font-inter text-xs border border-p-500 rounded-md w-fit") Chọn ảnh
                     .form-group
                         div(class="form-control_info w-3/4")          
                             label(for="P_TEN") #[span.text-red-500 * ]Mã phòng

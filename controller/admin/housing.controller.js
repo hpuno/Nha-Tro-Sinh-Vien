@@ -40,7 +40,6 @@ module.exports.index = async (req, res) => {
     }
 
     const nha_tro = await NHA_TRO.SELECT(find, pagination);
-    const count_room = await NHA_TRO.COUNT_ROOM();
 
     res.render("admin/page/housing/index", {
       pageTitle: "Quản lý nhà trọ",
@@ -48,7 +47,6 @@ module.exports.index = async (req, res) => {
       search: req.query.search,
       pagination: pagination,
       filterStatus: filterStatus,
-      count_room: count_room,
     });
   } catch (error) {
     console.log(error);

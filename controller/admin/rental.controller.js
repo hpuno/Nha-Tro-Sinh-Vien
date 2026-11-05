@@ -1,9 +1,7 @@
 const THUE_PHONG = require("../../models/THUE_PHONG.model");
-const NHA_TRO = require("../../models/NHA_TRO.model");
-const PHONG = require("../../models/PHONG.model");
-const DICH_VU = require("../../models/DICH_VU.model");
 const roleHelper = require("../../helper/getRoleUser.helper");
 const filterStatusHelper = require("../../helper/filterStatus.helper");
+const SDDV = require("../../models/SDDV.model");
 
 module.exports.index = async (req, res) => {
   try {
@@ -75,12 +73,35 @@ module.exports.changeStatus = async (req, res) => {
 module.exports.delete = async (req, res) => {
   try {
     const id = req.params.id;
+
+    const sddv = await SDDV.findById("TP_ID", id);
+    if (sddv.length > 0) {
+      req.flash("error", "Không thể xóa, vì đã đăng ký sử dụng dịch vụ");
+      res.redirect(req.get("Referer"));
+      return;
+    }
     await THUE_PHONG.DELETE(id);
 
     req.flash("sucess", "Xóa thành công");
     res.redirect("/admin/rental");
   } catch (error) {
     req.flash("error", "Xóa thất bại");
+    res.redirect("/admin/rental");
+  }
+};
+
+module.exports.detail = async (req, res) => {
+  try {
+    const id = req.params.id;
+    const [thue_phong] = await THUE_PHONG.SELECT_DETAIL(id);
+
+    console.log(thue_phong);
+    res.render("admin/page/rental/detail", {
+      pageTitle: "Thông tin chi tiết",
+      thue_phong: thue_phong,
+    });
+  } catch (error) {
+    req.flash("error", "Truy cập thất bại");
     res.redirect("/admin/rental");
   }
 };

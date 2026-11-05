@@ -1,0 +1,78 @@
+extends ../../layout/default.pug
+include ../../mixin/search.pug
+include ../../mixin/filter-status.pug
+
+
+block main-content
+
+    div(class="container mt-10 w-[800px]")
+    
+        div(class="relative grid grid-cols-2 gap-4 px-6 shadow-n-800 shadow-xs px-4 py-8 rounded-md ") 
+
+            div(class="col-span-2 flex items-center gap-2 mb-2 font-inter text-lg ") 
+                i(class="fa-solid fa-gauge-high").text-p-500
+                span.text-n-800.font-semibold Thông tin chỉ số điện nước
+
+            .form-group
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Nhà trọ
+                    h3(class="text-n-800 text-sm font-semibold") #{ghi_chi_so.NT_TEN}
+                
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Nhân viên ghi nhân
+                    h3(class="text-n-800 text-sm font-semibold") #{ghi_chi_so.NV_TEN}
+
+            .form-group 
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Phòng
+                    h3(class="text-n-800 text-sm font-semibold") #{ghi_chi_so.P_TEN}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Kỳ ghi chỉ số
+                    h3(class="text-n-800 text-sm font-semibold") #{ghi_chi_so.THANGNAM}
+            
+            div(class="col-span-2 flex items-center gap-2 mb-2 font-inter text-sm ") 
+                i(class="fa-solid fa-table-columns").text-n-800
+                span.text-n-800.font-semibold Thông tin chỉ số
+
+            
+            .form-group
+
+                div(class="border border-n-200 rounded-xl p-4")
+                    div(class="flex items-center gap-2 font-inter text-sm ") 
+                        i(class="fa-solid fa-droplet").text-blue-400
+                        span.text-n-800.font-semibold Chỉ số nước
+
+                    div(class="px-8 font-inter grid grid-cols-2")                    
+                        div(class="self-center flex gap-2 items-baseline font-inter text-n-800 font-bold text-xl")
+                            span #{ghi_chi_so.GCS_NUOC}
+                            span(class="text-n-500 font-normal text-xs") m #[sup 3]
+
+                        if(ghi_chi_so.GCS_ANH_NUOC)
+                            img(src=ghi_chi_so.GCS_ANH_NUOC alt="Ảnh nước" class="h-30 w-30 object-cover rounded-xl")
+                
+
+            .form-group
+
+                div(class="border border-n-200 rounded-xl p-4")
+                    div(class="flex items-center gap-2 font-inter text-sm ") 
+                        i(class="fa-solid fa-bolt").text-yellow-400
+                        span.text-n-800.font-semibold Chỉ số điện
+
+                    div(class="px-8 font-inter grid grid-cols-2")                    
+                        div(class="self-center flex gap-2 items-baseline font-inter text-n-800 font-bold text-xl")
+                            span #{ghi_chi_so.GCS_DIEN}
+                            span(class="text-n-500 font-normal text-xs") Kwh
+
+                        if(ghi_chi_so.GCS_ANH_DIEN)
+                            img(src=ghi_chi_so.GCS_ANH_DIEN alt="Ảnh điện" class="h-30 w-30 object-cover rounded-xl")
+                
+            div(class="col-span-2 flex items-center justify-center")
+                a(href="/admin/meter-reading" class="btn-2 px-2 py-1 bg-gray-500 mt-5") Quay lại
+
+            
+           
+        
+                
+        

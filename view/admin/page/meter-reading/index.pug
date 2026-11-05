@@ -1,0 +1,69 @@
+extends ../../layout/default.pug
+include ../../mixin/search.pug
+include ../../mixin/filter-status.pug
+include ../../mixin/pagination.pug
+include ../../mixin/alert.pug
+
+block main-content
+    +errorAlert(3000)
+    +successAlert(3000)
+
+    .container.mt-10
+
+        div(class="flex justify-end mb-5")
+            a(href="/admin/meter-reading/create") 
+                div(class="flex items-center gap-2 font-inter bg-n-500 px-4 py-2 rounded-2xl text-n-50 hover:bg-n-200 hover:text-n-500 trasition-all duration-200") 
+                    span Thêm mới 
+                    i(class="fa-solid fa-plus")
+        div(class="p-4 bg-n-50 rounded-2xl border border-n-200")
+            
+            div(class="flex items-center justify-end mb-5")    
+                button( class="font-inter text-lg text-n-800 hover:bg-n-50 " export-file)  
+                    i(class="fa-solid fa-download")
+            
+            div(class="flex items-center justify-between mb-10")
+                h2(class="font-inter font-semibold text-xl text-n-800") Danh sách chỉ số điện nước
+                div(class="flex items-center gap-2") 
+                    +searchBox(search)
+                    +filterStatus(filterMounthYear)
+            table.table-admin
+                thead
+                    tr
+                        th Phòng
+                        th Nhà trọ
+                        th Kỳ
+                        th Số điện (Kwh)
+                        th Số nước (m #[sup 3])
+                        th Thao tác
+                        th
+                tbody
+                    each item in ghi_chi_so 
+                        tr  
+         
+                            td #{item.P_TEN}
+                            td #{item.NT_TEN}
+                            td #{item.THANGNAM}
+                            td #{item.GCS_DIEN}
+                            td #{item.GCS_NUOC}
+
+                            td
+                                div(class="flex gap-4 text-lg ")
+                                    // chi tiet
+                                    a(href=`/admin/meter-reading/detail/${item.TP_ID}/${encodeURIComponent(item.THANGNAM)}`) 
+                                        i(class="fa-solid fa-circle-info text-n-500 hover:text-n-800")
+                                    // chinh sua/
+                                    a(href=`/admin/meter-reading/edit/${item.TP_ID}/${encodeURIComponent(item.THANGNAM)}`) 
+                                        i(class="fa-solid fa-square-pen text-p-500 hover:text-p-700")
+                            td
+                                // xoa
+                                a(href="javascript:;"  button-delete id=`${item.TP_ID}/${encodeURIComponent(item.THANGNAM)}`) 
+                                    i(class="fa-solid fa-trash text-red-700 hover:text-red-800 text-lg")
+                            
+            // pagination
+            +pagination(pagination)
+
+    // delete
+    form(action=""
+        method="POST"
+        path="/admin/meter-reading/delete"
+        id="form-delete")

@@ -1,0 +1,53 @@
+extends ../../layout/defaultUser.pug
+include ../../mixin/alert.pug
+include ../../mixin/search.pug
+include ../../mixin/filter-service.pug 
+include ../../mixin/pagination.pug
+
+block main
+    +errorAlert(3000)
+    +successAlert(3000)
+    
+    .mb-4
+        h3(class="font-inter text-n-800 font-semibold text-2xl mb-2") Thanh toán hóa đơn
+        p(class="text-n-500 text-sm") Thanh toán hóa đơn an toàn, nhanh chóng tiện lợi.
+        
+    div(class="grid grid-cols-2 gap-6 justify-center")
+        
+        div(class="w-fit col-span-2 flex item-center gap-2")
+           
+            +filterService(filterMounthYear)
+
+        each item in hoa_don
+            div(class="flex flex-col gap-5 justify-center px-4 py-5 border border-n-200 w-sm rounded-2xl")
+                div(class="flex justify-between")
+                    img(src=item.P_ANH alt=item.P_TEN class="h-20 w-20 object-cover rounded-md")
+                    if(item.HD_TRANGTHAI == "Unpaid")
+                        div(class="self-start bg-yellow-100 text-yellow-950 px-2 rounded-2xl")
+                            p.text-xs Chưa thanh toán
+                    else 
+                        div(class="self-start bg-p-100 text-p-950 px-2 rounded-2xl ")
+                            p.text-xs Đã thanh toán
+                div
+                    h3(class="font-inter text-n-800 text-base font-bold") #{item.P_TEN}
+                    h3(class="font-inter text-n-800 text-base font-bold mb-1") #{item.NT_TEN}
+                    span(class="font-inter text-n-800 text-sm ") Kỳ hóa đơn: #{item.THANGNAM}
+                        
+                div(class="border border-n-200 w-full")
+
+                div(class="flex items-center justify-between")
+                    div(class="flex gap-2 items-center font-inter text-p-700 text-lg font-semibold") 
+                        .format-price #{item.HD_TONGTIEN}
+                        span VND
+                    if(hoa_don.HD_TRANGTHAI = "Unpaid")
+                        a(href=`/bill/payment/${item.HD_ID}`) 
+                            div(class="flex items-center gap-2 px-2 py-1 font-inter text-sm text-n-50 border border-n-500 rounded-md bg-p-500 hover:bg-p-700")
+                                button(id=item.HD_ID ) Chi tiết
+                                i(class="fa-solid fa-angles-right")
+                            
+        div(class="flex items-center justify-center col-span-2")
+            +pagination(pagination)
+
+    //- Đăng ký dịch vụ
+    form(action=`/rental/service-signup/${idRoom}/` id="form-service-signup" method="post") 
+        

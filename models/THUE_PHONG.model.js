@@ -1,5 +1,4 @@
 const db = require("../config/database");
-const { SELECT } = require("./SDDV.model");
 
 module.exports.THUE_PHONG = async () => {
   let q = `
@@ -92,7 +91,7 @@ module.exports.SELECT_RENTAL = async (key, id) => {
 
 module.exports.SELECT_ACTIVE = async (role) => {
   let q = `
-  SELECT PHONG.*, NT_TEN FROM THUE_PHONG
+  SELECT PHONG.*, TP_ID, NT_TEN FROM THUE_PHONG
   INNER JOIN PHONG ON THUE_PHONG.P_ID = PHONG.P_ID
   INNER JOIN NHA_TRO ON PHONG.NT_ID = NHA_TRO.NT_ID
   WHERE TP_TRANGTHAI = 'active' AND PHONG.NT_ID IN (?)`;
@@ -204,6 +203,40 @@ module.exports.DELETE = async (id) => {
 
   try {
     await db.query(q, [id]);
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.SELECT_DETAIL = async (id) => {
+  let q = `
+  SELECT 
+    THUE_PHONG.*, 
+    P_TEN,
+    P_ANH,
+    NT_TEN,
+    KT_TEN,
+    KT_SDT,
+    KT_CCCD,
+    KT_EMAIL,
+    P_SL,
+    P_DIENTICH,
+    NV_TEN,
+    NV_EMAIL
+  FROM THUE_PHONG
+  INNER JOIN NHAN_VIEN
+    ON THUE_PHONG.NV_ID = NHAN_VIEN.NV_ID
+  INNER JOIN PHONG
+    ON THUE_PHONG.P_ID = PHONG.P_ID
+  INNER JOIN NHA_TRO
+    ON PHONG.NT_ID = NHA_TRO.NT_ID
+  INNER JOIN KHACH_THUE
+    ON KHACH_THUE.KT_ID = THUE_PHONG.KT_ID
+  WHERE TP_ID = ?`;
+
+  try {
+    const [data] = await db.query(q, [id]);
+    return data;
   } catch (error) {
     throw error;
   }

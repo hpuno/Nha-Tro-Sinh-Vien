@@ -25,6 +25,7 @@ block main-content
                 thead
                     tr
                         th Phòng
+                        th Nhà trọ
                         th Khách thuê
                         th Giá phòng
                         th Trạng thái
@@ -37,6 +38,7 @@ block main-content
                                 div(class="flex items-center gap-2") 
                                     img(src=item.P_ANH alt=item.P_TEN class="h-[50px] w-[50px] object-cover rounded-xl")
                                     p #{item.P_TEN}
+                            td #{item.NT_TEN}
                             td #{item.KT_TEN}
                             td.format-price #{item.P_GIA}
                             td 

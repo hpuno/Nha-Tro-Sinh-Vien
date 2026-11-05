@@ -1,0 +1,140 @@
+extends ../../layout/default.pug
+include ../../mixin/search.pug
+include ../../mixin/filter-status.pug
+
+
+block main-content
+    
+    div(class="container mt-10 w-[800px]")
+    
+        div(class="relative grid grid-cols-2 gap-4 px-6 shadow-n-800 shadow-xs px-4 py-8 rounded-md ") 
+
+            if(thue_phong.TP_TRANGTHAI == "active")
+                div(class="absolute top-5 right-10") 
+                    div(class="flex items-center justify-center gap-2 font-inter text-p-500")
+                        div(class="relative flex size-3")
+                            span(class="absolute inline-flex h-full w-full animate-ping rounded-full bg-p-500 opacity-75")
+                            span(class="relative inline-flex size-3 rounded-full bg-p-500")
+                        p Hoạt động 
+            else if(thue_phong.TP_TRANGTHAI == "confirm")
+                div(class="absolute top-5 right-10") 
+                    div(class="flex items-center justify-center gap-2 font-inter text-yellow-500")
+                        div(class="relative flex size-3")
+                            span(class="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-500 opacity-75")
+                            span(class="relative inline-flex size-3 rounded-full bg-yellow-500")
+                        p Chờ xác nhận
+            else 
+                div(class="absolute top-5 right-10") 
+                    div(class="flex items-center justify-center gap-2 font-inter text-red-600")
+                        div(class="relative flex size-3")
+                            span(class="absolute inline-flex h-full w-full animate-ping rounded-full bg-p-500 opacity-75")
+                            span(class="relative inline-flex size-3 rounded-full bg-red-600")
+                        p Dừng hoạt động 
+
+            div(class="col-span-2 flex items-center gap-5 mb-10") 
+                img(src=thue_phong.P_ANH alt=thue_phong.P_TEN class="h-25 w-25 object-cover p-1 bg-n-200 rounded-full")
+                div 
+                    h3(class="text-n-800 font-inter text-xl font-semibold") Phòng: #{thue_phong.P_TEN}
+                    p(class="font-inter text-n-500 text-sm") Khách thuê: #{thue_phong.KT_TEN}     
+            
+            div(class="absolute left-0 right-0 border border-n-200 top-40")
+
+            div(class="col-span-2 flex items-center gap-2 mb-2 font-inter text-lg ") 
+                i(class="fa-solid fa-file-contract").text-p-500
+                span.text-n-800.font-semibold Thông tin thuê phòng
+            
+            .form-group
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Ngày bắt đầu thuê
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.TP_NGAYTHUE}
+                
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Nhân viên xác nhận
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.NV_TEN}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Giá phòng (VND)
+                    h3(class="text-n-800 text-sm font-semibold format-price") #{thue_phong.TP_GIA}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Giá điện (VND)
+                    h3(class="text-n-800 text-sm font-semibold format-price ") #{thue_phong.TP_GIADIEN}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Giá rác (VND)
+                    h3(class="text-n-800 text-sm font-semibold format-price") #{thue_phong.TP_GIARAC}
+
+            .form-group
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Ngày kết thúc
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.TP_NGAY_KETTHUC}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Email nhân viên
+                    h3(class="text-n-800 text-sm font-semibold ") #{thue_phong.NV_EMAIL}
+                
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Tiền đặt cọc (VND)
+                    h3(class=`text-n-800 text-sm font-semibold ${thue_phong.TP_DATCOC?"format-price":""}`) #{thue_phong.TP_DATCOC?thue_phong.TP_DATCOC:"Chưa đặt cọc"}
+            
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Giá nước (VND)
+                    h3(class="text-n-800 text-sm font-semibold format-price") #{thue_phong.TP_GIANUOC}
+            
+            div(class="col-span-2 flex items-center gap-2 mb-2 font-inter text-lg ") 
+                i(class="fa-solid fa-file-contract").text-p-500
+                span.text-n-800.font-semibold Thông tin khách thuê
+            
+            .form-group
+
+                div(class="px-8 font-inter")                   
+                    span(class="text-n-500 text-xs") Khách thuê
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.KT_TEN}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Số điện thoại
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.KT_SDT}
+
+            .form-group
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Email khách thuê
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.KT_EMAIL}
+                
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Căn cước
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.KT_CCCD}
+
+
+            div(class="col-span-2 flex items-center gap-2 mb-2 font-inter text-lg ") 
+                i(class="fa-solid fa-user").text-p-500
+                span.text-n-800.font-semibold Thông tin phòng
+
+            .form-group
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Tên phòng
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.P_TEN}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Số lượng người ở
+                    h3(class="text-n-600 text-sm font-semibold") #{thue_phong.P_SL}
+
+            .form-group
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Nhà trọ
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.NT_TEN}
+
+                div(class="px-8 font-inter")                    
+                    span(class="text-n-500 text-xs") Diện tích (m #[sup 2])
+                    h3(class="text-n-800 text-sm font-semibold") #{thue_phong.P_DIENTICH}
+            
+
+            div(class="col-span-2 flex items-center justify-center")
+                a(href="/admin/rental" class="btn-2 px-2 py-1 bg-gray-500 mt-5") Quay lại
+    
+                
+        
