@@ -1,4 +1,108 @@
 extends ../../layout/default.pug
+include ../../mixin/filter-status.pug
 
-block main-content
-    h1 trang dashboard
+block main-content  
+    section#dashboard(class="bg-n-50 min-h-screen")
+        .container(class="px-6 py-6")
+
+            // HEADER
+            div(class="flex items-center justify-between mb-6")
+                div
+                    p(class="font-inter text-xs font-bold text-p-700 uppercase tracking-widest") TỔNG QUAN HỆ THỐNG
+                    h2(class="font-inter text-2xl font-bold text-n-800 mt-1") Dashboard
+                    p(class="font-inter text-sm text-n-500 mt-1") Theo dõi tình hình hoạt động nhà trọ.
+
+                //- div(class="flex items-center gap-3")
+                //-     +filterStatus(filterMouthYear)     
+
+            // THONG KE
+            div(class="grid grid-cols-4 gap-4 mb-5")
+
+                div(class="bg-white border border-n-200 rounded-xl p-5")
+                    div(class="flex gap-2 items-center")
+                        div(class="w-10 h-10 rounded-xl bg-p-50 flex items-center justify-center text-p-700")
+                            i(class="fa-solid fa-house text-lg")
+                        p(class="font-inter text-sm text-n-500") Tổng số phòng
+                    h3(class="font-inter text-3xl font-bold text-n-800 mt-4") #{count_phong.TONG_SO_PHONG}
+                    p(class="font-inter text-xs text-n-500 mt-1") Tất cả phòng trong hệ thống
+
+                div(class="bg-white border border-n-200 rounded-xl p-5")
+                    div(class="flex gap-2 items-center")
+                        div(class="w-10 h-10 rounded-xl bg-p-50 flex items-center justify-center text-p-700")
+                            i(class="fa-solid fa-door-closed text-lg")
+                        p(class="font-inter text-sm text-n-500") Phòng đang thuê
+                    h3(class="font-inter text-3xl font-bold text-p-700 mt-4")  #{count_rental.PHONG_DANG_THUE}
+                    p(class="font-inter text-xs text-n-500 mt-1") Phòng đang có khách thuê
+
+                div(class="bg-white border border-n-200 rounded-xl p-5")
+                    div(class="flex gap-2 items-center")
+                        div(class="w-10 h-10 rounded-xl bg-p-50 flex items-center justify-center text-p-700")
+                            i(class="fa-solid fa-users text-lg")
+                        p(class="font-inter text-sm text-n-500") Khách thuê
+                    h3(class="font-inter text-3xl font-bold text-n-800 mt-4") #{count_khach_thue.TONG_KHACH_THUE}
+                    p(class="font-inter text-xs text-n-500 mt-1") Khách thuê hiện tại
+
+                div(class="bg-white border border-n-200 rounded-xl p-5")
+                    div(class="flex gap-2 items-center")
+                        div(class="w-10 h-10 rounded-xl bg-p-50 flex items-center justify-center text-p-700")
+                            i(class="fa-solid fa-wallet text-lg")
+                        p(class="font-inter text-sm text-n-500") Doanh thu tháng (VND)
+                    h3(class="font-inter text-2xl font-bold text-p-700 mt-4 format-price") #{count_bill.DOANH_THU}
+
+            // DOANH THU VA TINH TRANG PHONG
+            div(class="grid grid-cols-5 gap-5 mb-5")
+
+                // DOANH THU
+                div(class="col-span-3 bg-white border border-n-200 rounded-xl p-5")
+                    div(class="flex items-center justify-between mb-5")
+                        div
+                            h3(class="font-inter text-base font-bold text-n-800") Doanh thu theo tháng
+                            p(class="font-inter text-xs text-n-500 mt-1") Thống kê doanh thu 6 tháng gần nhất
+                        span(class="font-inter text-xs text-p-700 bg-p-50 px-3 py-2 rounded-lg") Đơn vị: VND
+
+                    div(class="flex items-center gap-8 mb-5")
+                        div
+                            p(class="font-inter text-xs text-n-500") Tổng doanh thu 
+                            h3(class="font-inter text-xl font-bold text-n-800 format-price") #{avg_bill.TONG_DOANH_THU} 
+                        div(class="border-l border-n-200 pl-8")
+                            p(class="font-inter text-xs text-n-500") Trung bình / tháng 
+                            h3(class="font-inter text-xl font-bold text-n-800 format-price")  #{Math.round(avg_bill.TRUNG_BINH_THANG)} 
+
+                    // BIEU DO COT
+                    div(class="flex items-end justify-around gap-5 h-48 border-b border-n-200 pb-2")
+                        each item in revenueChart
+                            div(class="flex flex-col items-center justify-end h-full flex-1 gap-2")
+                                div(
+                                    class=`w-9 ${item.amount > 0 ? 'bg-p-700' : 'bg-p-200'} rounded-t-md hover:bg-p-400 transition-colors`
+                                    style=`height: ${item.height}%`
+                                    title=`${item.amount.toLocaleString('vi-VN')} đồng`)
+                                span(class="font-inter text-xs text-n-500") #{item.label}
+               
+                // CONG VIEC CAN XU LY
+                div(class="col-span-2 bg-white border border-n-200 rounded-xl p-5")
+                    div(class="flex items-center justify-between mb-4")
+                        div
+                            h3(class="font-inter text-base font-bold text-n-800") Công việc cần xử lý
+                            p(class="font-inter text-xs text-n-500 mt-1") Các mục cần chú ý
+
+                    div(class="flex flex-col gap-3")
+                        a(href="/admin/bill" class="flex items-center justify-between gap-3 bg-yellow-50 hover:bg-yellow-100 rounded-lg p-4 transition-all")
+                            div(class="flex items-center gap-3")
+                                div(class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-yellow-600")
+                                    i(class="fa-solid fa-file-invoice-dollar")
+                                div
+                                    p(class="font-inter text-sm font-semibold text-n-800") Hóa đơn chưa thanh toán
+                                    p(class="font-inter text-xs text-n-500 mt-1") Cần theo dõi và nhắc khách thuê
+                            span(class="font-inter text-lg font-bold text-yellow-700") #{unpaid_bill.HOA_DON_CHUA_THANH_TOAN}
+
+                        a(href="/admin/rental" class="flex items-center justify-between gap-3 bg-p-50 hover:bg-p-100 rounded-lg p-4 transition-all")
+                            div(class="flex items-center gap-3")
+                                div(class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-p-700")
+                                    i(class="fa-solid fa-file-contract")
+                                div
+                                    p(class="font-inter text-sm font-semibold text-n-800") Yêu cầu thuê phòng
+                                    p(class="font-inter text-xs text-n-500 mt-1") Chờ kiểm tra và xác nhận
+                            span(class="font-inter text-lg font-bold text-p-700") #{confirm_rental.YEU_CAU_THUE}
+
+            
+            

@@ -1,0 +1,109 @@
+extends ../../layout/default.pug
+
+block main
+    section#story.h-screen.bg-gradient
+        .container
+            div(class="grid grid-cols-2 gap-10 px-8 py-12 items-center mt-10")
+                div(class="flex flex-col gap-5")
+                    p(class="font-inter text-sm font-bold text-p-700 uppercase") Our Story
+
+                    h1(class="font-lobster text-4xl leading-tight font-semibold text-n-800") HomeUp – Hành trình xây dựng không gian thuê trọ hiện đại
+
+                    p(class="font-inter text-base leading-8 text-n-500") Xuất phát từ thực tế việc quản lý nhà trọ và tìm kiếm nơi ở vẫn còn nhiều bất tiện, HomeUp được hình thành với mong muốn ứng dụng công nghệ để cải thiện quá trình này.
+
+                    p(class="font-inter text-base leading-8 text-n-500") Không chỉ là một website giới thiệu phòng trọ, HomeUp còn hướng đến việc xây dựng một môi trường kết nối giữa người thuê và đơn vị quản lý, nơi thông tin được tổ chức rõ ràng và các hoạt động thuê trọ được thực hiện thuận tiện hơn.
+
+                div(class="w-full py-20  px-8 flex flex-col justify-center gap-2 shadow-n-500 shadow-sm rounded-tl-4xl rounded-br-4xl  bg-glass-green ")
+                    p(class="font-lobster text-3xl leading-tight text-p-700") Một nền tảng, một định hướng phát triển cho bạn.
+                    p(class="font-inter text-base leading-8 text-n-500") Kết hợp công nghệ và nhu cầu thực tế để xây dựng trải nghiệm thuê trọ thuận tiện, minh bạch và hiện đại hơn.
+    
+    section#why-homeup.mb-10
+        .container.bg-n-50.py-12
+            .container
+                div(class="text-center mb-10")
+                    p(class="font-inter text-xs font-bold tracking-widest text-p-700 uppercase") WHY HOMEUP
+                    h2(class="font-inter text-3xl font-bold text-n-800 mt-2") Vì sao nên lựa chọn 
+                        span(class="text-p-700") HomeUp?
+                    p(class="font-inter text-sm text-n-500 mt-2") Những tiện ích giúp bạn tìm kiếm nơi ở thuận tiện hơn.
+
+                div(class="grid grid-cols-3 gap-5 max-w-5xl mx-auto")
+                    div(class="bg-white border border-n-200 rounded-xl p-5 min-h-[170px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        div(class="w-10 h-10 rounded-lg bg-p-50 flex items-center justify-center mb-3")
+                            i(class="fa-solid fa-magnifying-glass text-p-700 text-lg")
+                        h3(class="font-inter text-base font-bold text-n-800 mb-2") Dễ dàng tìm kiếm
+                        p(class="font-inter text-sm text-n-500 leading-6") Khám phá các phòng trọ và lựa chọn theo nhu cầu, vị trí và mức giá mong muốn.
+
+                    div(class="bg-white border border-n-200 rounded-xl p-5 min-h-[170px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        div(class="w-10 h-10 rounded-lg bg-p-50 flex items-center justify-center mb-3")
+                            i(class="fa-solid fa-clipboard-list text-p-700 text-lg")
+                        h3(class="font-inter text-base font-bold text-n-800 mb-2") Thông tin rõ ràng
+                        p(class="font-inter text-sm text-n-500 leading-6") Tham khảo hình ảnh, diện tích, giá thuê và thông tin phòng trước khi quyết định.
+
+                    div(class="bg-white border border-n-200 rounded-xl p-5 min-h-[170px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        div(class="w-10 h-10 rounded-lg bg-p-50 flex items-center justify-center mb-3")
+                            i(class="fa-solid fa-stopwatch text-p-700 text-lg")
+                        h3(class="font-inter text-base font-bold text-n-800 mb-2") Tiết kiệm thời gian
+                        p(class="font-inter text-sm text-n-500 leading-6") Thu hẹp lựa chọn và chủ động tìm hiểu phòng phù hợp mà không mất công kiểm tra tràn lan.
+
+                    div(class="bg-white border border-n-200 rounded-xl p-5 min-h-[170px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        div(class="w-10 h-10 rounded-lg bg-p-50 flex items-center justify-center mb-3")
+                            i(class="fa-solid fa-house text-p-700 text-lg")
+                        h3(class="font-inter text-base font-bold text-n-800 mb-2") Nhiều lựa chọn
+                        p(class="font-inter text-sm text-n-500 leading-6") Tiếp cận các loại phòng trọ khác nhau để tìm không gian phù hợp với bản thân.
+
+                    div(class="bg-white border border-n-200 rounded-xl p-5 min-h-[170px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        div(class="w-10 h-10 rounded-lg bg-p-50 flex items-center justify-center mb-3")
+                            i(class="fa-solid fa-comments text-p-700 text-lg")
+                        h3(class="font-inter text-base font-bold text-n-800 mb-2") Thuận tiện đăng ký thuê
+                        p(class="font-inter text-sm text-n-500 leading-6") Hỗ trợ bạn tiếp cận quy trình đăng ký thuê phòng một cách thuận tiện hơn.
+
+                    div(class="bg-white border border-n-200 rounded-xl p-5 min-h-[170px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        div(class="w-10 h-10 rounded-lg bg-p-50 flex items-center justify-center mb-3")
+                            i(class="fa-solid fa-file-invoice text-p-700 text-lg")
+                        h3(class="font-inter text-base font-bold text-n-800 mb-2") Theo dõi thông tin thuê
+                        p(class="font-inter text-sm text-n-500 leading-6") Hỗ trợ theo dõi các thông tin liên quan đến phòng thuê và hóa đơn trong quá trình sử dụng.
+
+    
+    section#how-it-works.mb-10
+        .bg-white.py-14
+            .container
+                div(class="text-center mb-10")
+                    p(class="font-inter text-xs font-bold tracking-widest text-p-700 uppercase mb-3") HOW IT WORKS
+
+                    h2(class="font-inter text-3xl font-bold text-n-800")
+                        | Tìm phòng cùng HomeUp 
+                        span(class="text-p-700") thật đơn giản
+
+                div(class="grid grid-cols-3 gap-5 max-w-5xl mx-auto")
+                    div(class="bg-white border border-n-200 rounded-2xl p-6 min-h-[190px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        h3(class="font-inter text-3xl font-bold text-p-500 mb-3") 01
+                        h4(class="font-inter text-base font-bold text-n-800 mb-3") Tìm kiếm phòng
+                        p(class="font-inter text-sm text-n-500 leading-7") Khám phá danh sách phòng trọ và lựa chọn theo nhu cầu của bạn.
+
+                    div(class="bg-white border border-n-200 rounded-2xl p-6 min-h-[190px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        h3(class="font-inter text-3xl font-bold text-p-500 mb-3") 02
+                        h4(class="font-inter text-base font-bold text-n-800 mb-3") Xem thông tin chi tiết
+                        p(class="font-inter text-sm text-n-500 leading-7") Tìm hiểu giá thuê, hình ảnh, vị trí và các thông tin liên quan.
+
+                    div(class="bg-white border border-n-200 rounded-2xl p-6 min-h-[190px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg")
+                        h3(class="font-inter text-3xl font-bold text-p-500 mb-3") 03
+                        h4(class="font-inter text-base font-bold text-n-800 mb-3") Đăng ký thuê phòng
+                        p(class="font-inter text-sm text-n-500 leading-7") Tiến hành đăng ký thuê và trao đổi với đơn vị quản lý nhà trọ.
+
+
+    
+    section#cta.mb-20
+        .container
+            div(class="bg-green-900 rounded-2xl px-8 py-12 mx-auto max-w-5xl text-center")
+                p(class="font-inter text-xs font-bold tracking-widest text-white/70 uppercase mb-4") YOUR NEXT HOME STARTS HERE
+
+                h2(class="font-inter text-3xl font-bold text-white leading-tight mb-4")
+                    | Bạn đã sẵn sàng tìm
+                    br
+                    | không gian sống mới?
+
+                p(class="font-inter text-sm text-white/90 mb-8") Hãy để HomeUp đồng hành cùng bạn trên hành trình tìm kiếm căn phòng phù hợp.
+
+                a(href="/room" class="inline-flex items-center gap-2 bg-white text-p-700 font-inter font-semibold text-sm px-7 py-3 rounded-lg transition-all duration-300 hover:bg-p-50 hover:-translate-y-1") Tìm phòng ngay
+                    i(class="fa-solid fa-arrow-right")
+

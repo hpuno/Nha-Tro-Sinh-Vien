@@ -349,3 +349,58 @@ module.exports.SELECT_RENTAL = async (idHousing) => {
     throw error;
   }
 };
+
+module.exports.SELECT_FEATURED = async () => {
+  let q = `
+  SELECT
+    PHONG.*,
+    NHA_TRO.NT_TEN,
+    NHA_TRO.NT_DIACHI
+  FROM PHONG
+  INNER JOIN NHA_TRO
+    ON PHONG.NT_ID = NHA_TRO.NT_ID
+  WHERE NOT EXISTS (
+    SELECT 1
+    FROM THUE_PHONG
+    WHERE THUE_PHONG.P_ID = PHONG.P_ID
+      AND THUE_PHONG.TP_TRANGTHAI IN ('active', 'confirm')
+  )
+  LIMIT 3`;
+
+  try {
+    const [data] = await db.query(q);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.DB_COUNT_ROOM = async (role) => {
+  let q = `
+  SELECT COUNT(*) AS TONG_SO_PHONG
+  FROM PHONG
+  WHERE NT_ID IN (?)`;
+
+  try {
+    const [data] = await db.query(q, [role]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.DB_COUNT_RENTAL = async (role) => {
+  let q = `
+  SELECT COUNT(DISTINCT TP.P_ID) AS PHONG_DANG_THUE
+  FROM THUE_PHONG TP
+  INNER JOIN PHONG P ON TP.P_ID = P.P_ID
+  WHERE TP.TP_TRANGTHAI = 'active'
+  AND P.NT_ID IN (?)`;
+
+  try {
+    const [data] = await db.query(q, [role]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};

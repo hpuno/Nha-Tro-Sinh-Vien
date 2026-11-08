@@ -303,3 +303,85 @@ module.exports.CHANGE_PAID = async (id) => {
     throw error;
   }
 };
+
+module.exports.DB_COUNT_Bill = async (role) => {
+  let q = `
+  SELECT COALESCE(SUM(HD.HD_TONGTIEN), 0) AS DOANH_THU
+  FROM HOA_DON HD
+  INNER JOIN THUE_PHONG TP ON HD.TP_ID = TP.TP_ID
+  INNER JOIN PHONG P ON TP.P_ID = P.P_ID
+  WHERE P.NT_ID IN (?)
+  AND HD.HD_TRANGTHAI = 'Paid'`;
+
+  try {
+    const [data] = await db.query(q, [role]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.DB_AGV_Bill = async (role) => {
+  let q = `
+  SELECT
+    COALESCE(SUM(HD.HD_TONGTIEN), 0) AS TONG_DOANH_THU,
+    COALESCE(SUM(HD.HD_TONGTIEN) / 6, 0) AS TRUNG_BINH_THANG
+  FROM HOA_DON HD
+  INNER JOIN THUE_PHONG TP ON HD.TP_ID = TP.TP_ID
+  INNER JOIN PHONG P ON TP.P_ID = P.P_ID
+  WHERE P.NT_ID IN (?)
+  AND HD.HD_TRANGTHAI = 'Paid'
+  AND STR_TO_DATE(CONCAT('01/', HD.THANGNAM), '%d/%m/%Y')
+      >= DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 5 MONTH), '%Y-%m-01')
+  AND STR_TO_DATE(CONCAT('01/', HD.THANGNAM), '%d/%m/%Y')
+      < DATE_FORMAT(DATE_ADD(CURDATE(), INTERVAL 1 MONTH), '%Y-%m-01')`;
+
+  try {
+    const [data] = await db.query(q, [role]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.DB_UNPAID_Bill = async (role) => {
+  let q = `
+  SELECT COUNT(*) AS HOA_DON_CHUA_THANH_TOAN
+  FROM HOA_DON HD
+  INNER JOIN THUE_PHONG TP ON HD.TP_ID = TP.TP_ID
+  INNER JOIN PHONG P ON TP.P_ID = P.P_ID
+  WHERE P.NT_ID IN (?)
+  AND HD.HD_TRANGTHAI = 'Unpaid'`;
+
+  try {
+    const [data] = await db.query(q, [role]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.DB_REVENUE_6_MONTH = async (role) => {
+  const q = `
+  SELECT
+      HD.THANGNAM,
+      COALESCE(SUM(HD.HD_TONGTIEN), 0) AS DOANH_THU
+  FROM HOA_DON HD
+  INNER JOIN THUE_PHONG TP ON HD.TP_ID = TP.TP_ID
+  INNER JOIN PHONG P ON TP.P_ID = P.P_ID
+  WHERE P.NT_ID IN (?)
+  AND HD.HD_TRANGTHAI = 'Paid'
+  AND STR_TO_DATE(CONCAT('01/', HD.THANGNAM), '%d/%m/%Y')
+      >= DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 5 MONTH), '%Y-%m-01')
+  AND STR_TO_DATE(CONCAT('01/', HD.THANGNAM), '%d/%m/%Y')
+      < DATE_FORMAT(DATE_ADD(CURDATE(), INTERVAL 1 MONTH), '%Y-%m-01')
+  GROUP BY HD.THANGNAM
+  ORDER BY STR_TO_DATE(CONCAT('01/', HD.THANGNAM), '%d/%m/%Y') ASC`;
+
+  try {
+    const [data] = await db.query(q, [role]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};

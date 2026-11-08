@@ -1,73 +1,83 @@
+
 section#sidebar(class="fixed top-0 left-0 bottom-0 w-[250px] bg-p-100 border border-n-200 py-8 px-4")
-        div(class="flex flex-col relative gap-20") 
-            a(class="font-lobster text-4xl text-center" href="/") 
-                span.text-p-500 Home
-                span.text-n-800 Up
-            div(class="absolute top-[70px] right-0 left-0 border ")
+    div(class="flex flex-col relative gap-10")
+        a(class="font-lobster text-4xl text-center" href="/")
+            span.text-p-500 Home
+            span.text-n-800 Up
 
-            div(class="flex flex-col gap-4")  
+        div(class="absolute top-[70px] right-0 left-0 border")
 
-                // Tong quan
+        div(class="flex flex-col gap-2 overflow-y-auto")
+
+            // TONG QUAN
+            div(class="flex flex-col font-inter text-n-800 gap-1")
+                p.text-xs TỔNG QUAN
+                div(class="flex flex-col text-sm gap-1")
+                    a(href="/admin/dashboard")
+                        div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                            i(class="fa-solid fa-chart-column")
+                            span Dashboard
+
+            // CO SO VAT CHAT
+            div(class="flex flex-col font-inter text-n-800 gap-2")
+                p.text-xs CƠ SỞ VẬT CHẤT
+                div(class="flex flex-col text-sm gap-1")
+
+                    - if(role.CV_TEN == "Chủ trọ")
+                        a(href="/admin/housing")
+                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                                i(class="fa-solid fa-house")
+                                span Nhà trọ
+
+                    a(href="/admin/room")
+                        div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                            i(class="fa-solid fa-building-user")
+                            span Phòng trọ
+
+            // NHAN SU
+            - if(role.CV_TEN == "Chủ trọ")
                 div(class="flex flex-col font-inter text-n-800 gap-2")
-                    p.text-xs TỔNG QUAN
-                    div(class="flex flex-col text-sm gap-1 text-n-800")
-                        
-                        // Dashboard
-                        a(href="/admin/dashboard")
-                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                i(class="fa-solid fa-chart-column")
-                                span Dashboard
-   
-                // Quan ly 
-                div(class="flex flex-col font-inter text-n-800 gap-2")
-                    p.text-xs QUẢN LÝ
-                    div(class="flex flex-col text-sm gap-1 text-n-800")
-                        - if(role.CV_TEN == "Chủ trọ")
-                            a(href="/admin/housing")
-                                div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                    i(class="fa-solid fa-house")
-                                    span Nhà trọ 
-                        
-                            a(href="/admin/role")
-                                div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                    i(class="fa-solid fa-user-tag")
-                                    span Chức vụ 
+                    p.text-xs NHÂN SỰ
+                    div(class="flex flex-col text-sm gap-1")
+                        a(href="/admin/role")
+                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                                i(class="fa-solid fa-user-tag")
+                                span Chức vụ
 
-                            a(href="/admin/employee")
-                                div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                    i(class="fa-solid fa-users-gear")
-                                    span Nhân viên  
-                        
-                        a(href="/admin/service")
-                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                i(class="fa-solid fa-clipboard")
-                                span Dịch vụ
-                        
-                        a(href="/admin/meter-reading")
-                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                i(class="fa-solid fa-gauge-high")
-                                span Ghi Điện nước
+                        a(href="/admin/employee")
+                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                                i(class="fa-solid fa-users-gear")
+                                span Nhân viên
 
-                        a(href="/admin/bill")
-                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                i(class="fa-solid fa-file-invoice-dollar")
-                                span Hóa đơn
+            // KHACH THUE
+            div(class="flex flex-col font-inter text-n-800 gap-2")
+                p.text-xs KHÁCH THUÊ
+                div(class="flex flex-col text-sm gap-1")
+                    a(href="/admin/tenant")
+                        div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                            i(class="fa-solid fa-book-open-reader")
+                            span Khách thuê
 
-                        a(href="/admin/room")
-                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                i(class="fa-solid fa-building-user")
-                                span Phòng trọ 
-           
-                        a(href="/admin/rental")
-                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                i(class="fa-solid fa-file-contract")
-                                span Thuê phòng 
+                    a(href="/admin/rental")
+                        div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                            i(class="fa-solid fa-file-contract")
+                            span Thuê phòng
 
-                        a(href="/admin/tenant")
-                            div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 trasition-all duration-500 rounded-2xl")
-                                i(class="fa-solid fa-book-open-reader")
-                                span Khách thuê
-                                
-                        
-                div.font-inter.text-sm.text-n-800 Thanh Toán 
-                div.font-inter.text-sm.text-n-800 Khác
+            // DICH VU VA THANH TOAN
+            div(class="flex flex-col font-inter text-n-800 gap-2")
+                p.text-xs DỊCH VỤ & THANH TOÁN
+                div(class="flex flex-col text-sm gap-1")
+                    a(href="/admin/service")
+                        div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                            i(class="fa-solid fa-clipboard")
+                            span Dịch vụ
+
+                    a(href="/admin/meter-reading")
+                        div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                            i(class="fa-solid fa-gauge-high")
+                            span Ghi điện nước
+
+                    a(href="/admin/bill")
+                        div(class="flex items-center gap-2 hover:bg-n-800 hover:text-n-50 px-3 py-2 transition-all duration-300 rounded-2xl")
+                            i(class="fa-solid fa-file-invoice-dollar")
+                            span Hóa đơn

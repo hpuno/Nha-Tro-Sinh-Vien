@@ -12,10 +12,6 @@ block main-content
 
         div(class="p-4 bg-n-50 rounded-2xl border border-n-200")
             
-            div(class="flex items-center justify-end mb-5")    
-                button(export-file class="font-inter text-lg text-n-800 hover:bg-n-50 ")  
-                    i(class="fa-solid fa-download")
-            
             div(class="flex items-center justify-between mb-10")
                 h2(class="font-inter font-semibold text-xl text-n-800") Danh sách thuê phòng
                 div(class="flex items-center gap-2") 
@@ -45,7 +41,7 @@ block main-content
                                 if(item.TP_TRANGTHAI == "confirm")
                                     a(href="javascript:;" change-status_rental id=item.TP_ID status=item.TP_TRANGTHAI class="px-2 py-1 font-inter text-xs bg-yellow-500 rounded-md text-yellow-50 hover:bg-yellow-700 ") confirm 
                                 else if(item.TP_TRANGTHAI == "active")
-                                    a(href="javascript:;" change-status_rental id=item.TP_ID status=item.TP_TRANGTHAI class="px-2 py-1 font-inter text-xs bg-p-500 rounded-md text-p-50 hover:bg-p-700 ") active 
+                                    a(class="px-2 py-1 font-inter text-xs bg-p-500 rounded-md text-p-50 hover:bg-p-700 ") active 
                                 else    
                                     a(href="javascript:;" change-status_rental id=item.TP_ID status=item.TP_TRANGTHAI class="px-2 py-1 font-inter text-xs bg-red-500 rounded-md text-p-50 hover:bg-red-700 ") inactive 
                             td

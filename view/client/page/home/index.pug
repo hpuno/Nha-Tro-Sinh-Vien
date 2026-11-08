@@ -5,7 +5,7 @@ block main
     +errorAlert(3000)
     +successAlert(3000)
     section#hero.mb-20
-        .bg-p-50
+        .bg-gradient
             .container
                 div(class="grid grid-cols-2 min-h-[600px] items-center gap-5 mx-auto h-screen")
                     div(class="flex flex-col gap-6")
@@ -35,57 +35,27 @@ block main
                 div 
                     a(href="/room" class="btn text-lg") Xem tất cả 
 
-            div(class="grid grid-cols-3 gap-5")
-                div(class="border border-n-200 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-n-200")
-                    div
-                        img(src="/image/hero.jpg" alt="hero" class="h-[250px] w-full object-cove rounded-t-2xl") 
-                    div(class="flex flex-col gap-3 p-4")
-                        h3(class="font-inter text-n-800 text-xl font-bold") Phòng Trọ đơn
-                        div(class="flex items-center gap-2 text-n-500") 
-                            i(class="fa-solid fa-house")
-                            span Nhà Trọ HPhuong
-                        div(class="flex items-center gap-2 text-n-500") 
-                            i(class="fa-solid fa-location-dot") 
-                            span Ninh Kiều, Cần Thơ
-                        div(class="flex items-center justify-between")  
-                            h2(class="font-inter text-p-700 text-lg font-bold") 1.800.000 VND/tháng
-                            button(class="btn") Chi tiết
-                        div(class="flex items-center justify-center mt-4") 
-                            button.btn-2  Thuê Phòng Ngay
+            div(class="flex item-center justify-center gap-5")
                 
-                div(class="border border-n-200 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-n-200")
-                    div
-                        img(src="/image/hero.jpg" alt="hero" class="h-[250px] w-full object-cove rounded-t-2xl") 
-                    div(class="flex flex-col gap-3 p-4")
-                        h3(class="font-inter text-n-800 text-xl font-bold") Phòng Trọ đơn
-                        div(class="flex items-center gap-2 text-n-500") 
-                            i(class="fa-solid fa-house")
-                            span Nhà Trọ HPhuong
-                        div(class="flex items-center gap-2 text-n-500") 
-                            i(class="fa-solid fa-location-dot") 
-                            span Ninh Kiều, Cần Thơ
-                        div(class="flex items-center justify-between")  
-                            h2(class="font-inter text-p-700 text-lg font-bold") 1.800.000 VND/tháng
-                            button(class="btn") Chi tiết
-                        div(class="flex items-center justify-center mt-4") 
-                            button.btn-2  Thuê Phòng Ngay
+                each item in phong
+                    div(class="border border-n-200 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-n-200 w-sm")
+                        if(item.P_ANH)
+                            img(src=item.P_ANH alt=item.P_TEN class="h-[250px] w-full object-cove rounded-t-2xl") 
+                        div(class="flex flex-col gap-3 p-4")
+                            h3(class="font-inter text-n-800 text-xl font-semibold") #[span.text-n-500 Phòng trọ:] #{item.P_TEN}
+                            div(class="flex items-center gap-2 text-n-500") 
+                                i(class="fa-solid fa-house")
+                                span #{item.NT_TEN}
+                            div(class="flex items-center gap-2 text-n-500") 
+                                i(class="fa-solid fa-location-dot") 
+                                span #{item.NT_DIACHI}
+                            div(class="flex items-baseline gap-2")  
+                                h2(class="font-inter text-p-700 text-lg font-bold format-price") #{item.P_GIA}
+                                span(class="font-inter text-p-700 text-sm font-bold") VND 
+                                    sub / tháng
+                            a(href=`/rental/${item.P_ID}` class="flex items-center justify-center mt-4") 
+                                button.btn-2  Thuê Phòng Ngay
                 
-                div(class="border border-n-200 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-n-200")
-                    div
-                        img(src="/image/hero.jpg" alt="hero" class="h-[250px] w-full object-cove rounded-t-2xl") 
-                    div(class="flex flex-col gap-3 p-4")
-                        h3(class="font-inter text-n-800 text-xl font-bold") Phòng Trọ đơn
-                        div(class="flex items-center gap-2 text-n-500") 
-                            i(class="fa-solid fa-house")
-                            span Nhà Trọ HPhuong
-                        div(class="flex items-center gap-2 text-n-500") 
-                            i(class="fa-solid fa-location-dot") 
-                            span Ninh Kiều, Cần Thơ
-                        div(class="flex items-center justify-between")  
-                            h2(class="font-inter text-p-700 text-lg font-bold") 1.800.000 VND/tháng
-                            button(class="btn") Chi tiết
-                        div(class="flex items-center justify-center mt-4") 
-                            a(href="/rental").btn-2  Thuê Phòng Ngay
     section#promise.mb-20
         .bg-p-50.py-8
             .container 

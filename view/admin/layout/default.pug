@@ -11,7 +11,12 @@ html(lang="en")
         block main 
             include ../partial/sidebar.pug
     
-            #main(class="ml-[250px]")
+            #main(class="ml-[250px] flex flex-col flex-1 min-h-screen")
                 include ../partial/header.pug
-                block main-content
+
+                main(class="flex-1")
+                    block main-content
+
+                footer(class="font-inter text-xs text-n-400 text-center py-6 mt-auto")
+                    | HomeUp • Hệ thống quản lý nhà trọ thông minh
         script(src="/admin/js/script.js") 

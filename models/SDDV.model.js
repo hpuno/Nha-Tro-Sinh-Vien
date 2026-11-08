@@ -207,7 +207,7 @@ module.exports.findById = async (key, value) => {
 
 module.exports.Bill = async (TP_ID, THANGNAM) => {
   let q = `
-  SELECT DV_TEN, DV_GIA FROM SDDV
+  SELECT DICH_VU.DV_ID, DV_TEN, DV_GIA FROM SDDV
   INNER JOIN DICH_VU
     ON SDDV.DV_ID = DICH_VU.DV_ID
   WHERE TP_ID = ? AND THANGNAM = ? AND SDDV_TRANGTHAI = 'active'`;
@@ -215,6 +215,22 @@ module.exports.Bill = async (TP_ID, THANGNAM) => {
   try {
     const [data] = await db.query(q, [TP_ID, THANGNAM]);
     return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.UPDATE_STATUS = async (TP_ID, THANGNAM) => {
+  let q = `
+    UPDATE SDDV
+    SET SDDV_TRANGTHAI = 'used'
+    WHERE TP_ID = ?
+      AND THANGNAM = ?
+      AND SDDV_TRANGTHAI = 'active'
+  `;
+
+  try {
+    await db.query(q, [TP_ID, THANGNAM]);
   } catch (error) {
     throw error;
   }

@@ -169,6 +169,8 @@ module.exports.createPost = async (req, res) => {
 
     await chi_tiet_hoa_don.save();
 
+    await SDDV.UPDATE_STATUS(req.body.TP_ID, req.body.THANGNAM);
+
     req.flash("success", "Lập hóa đơn thành công");
     res.redirect("/admin/bill");
   } catch (error) {

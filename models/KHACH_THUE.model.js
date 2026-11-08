@@ -281,3 +281,19 @@ module.exports.UPDATE_ONE = async (id, key, value) => {
     throw error;
   }
 };
+
+module.exports.DB_COUNT_TENANT = async (role) => {
+  let q = `
+  SELECT COUNT(DISTINCT TP.KT_ID) AS TONG_KHACH_THUE
+  FROM THUE_PHONG TP
+  INNER JOIN PHONG P ON TP.P_ID = P.P_ID
+  WHERE TP.TP_TRANGTHAI = 'active'
+  AND P.NT_ID IN (?)`;
+
+  try {
+    const [data] = await db.query(q, [role]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};

@@ -1,0 +1,117 @@
+extends ../../layout/default.pug
+include ../../mixin/alert.pug
+
+block main-content
+    +successAlert(3000)
+    +errorAlert(3000)
+
+
+    div(class="container mt-10")
+        form(action=`/admin/rental/edit/${thue_phong.TP_ID}?_method=PATCH` method="post") 
+            
+            div(class="relative grid grid-cols-2 gap-10 bg-n-50 px-4 py-6 rounded-2xl w-5xl m-auto shadow-n-200 shadow-xs")
+
+                div(class="flex items-center gap-5 col-span-2") 
+                    img(src=khach_thue.KT_ANH alt=khach_thue.KT_TEN class="h-25 w-25 object-cover p-1 bg-n-200 rounded-full")
+                    div(class="flex flex-col -gap-1") 
+                        div(class="flex items-center gap-2") 
+                            h3(class="text-n-800 leading-tight font-inter text-xl font-semibold") #{khach_thue.KT_TEN}
+                            div(class="flex items-center gap-2 font-inter text-n-800 bg-p-100 px-2 text-sm rounded-xl") 
+                                i(class="fa-solid fa-address-card")
+                                p KT #[span #{khach_thue.KT_ID}]
+                        div(class="font-inter text-xs text-n-800")
+                            span keycloak_ID: 
+                            span #{khach_thue.KT_keycloak}
+
+                div(class="absolute left-5 right-5 top-35  border border-n-200")
+
+                .form-group.gap-2
+
+                    //- Nhà trọ
+                    div(class="flex items-center gap-2 my-2 font-inter text-lg")
+                        i(class="fa-solid fa-house").text-p-500
+                        p Thông tin nhà trọ
+
+                    div(class="px-2 py-1 flex items-center gap-2 font-inter text-sm text-n-800 border border-n-200 rounded-2xl w-fit")
+                        select#rental-housing
+                            option Chọn nhà trọ
+                            each item in nha_tro
+                                option(value=item.NT_ID selected=(item.NT_ID == idHousing)) #{item.NT_TEN}  
+
+                    if(housing)
+                        if(housing.NT_ANH)
+                            img(src=housing.NT_ANH alt=housing.NT_TEN class="h-25 w-25 object-cover rounded-md") 
+                        
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Nhà trọ:
+                            span(class="text-n-800 text-sm font-semibold") #{housing.NT_TEN}
+
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Địa chỉ:
+                            span(class="text-n-800 text-sm font-semibold") #{housing.NT_DIACHI}
+
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Mô tả:
+                            span(class="text-n-800 text-sm font-semibold") #{housing.NT_MOTA?housing.NT_MOTA:"_"}
+
+                div(class="absolute right-1/2 left-1/2 top-40 bottom-15 border border-n-200")
+
+                .form-group.gap-2
+                    //- Phòng trọ
+                    div(class="flex items-center gap-2 my-2 font-inter text-lg")
+                        i(class="fa-solid fa-building-user").text-p-500
+                        p Thông tin phòng trọ
+
+                    div(class="px-2 py-1 flex items-center gap-2 font-inter text-sm text-n-800 border border-n-200 rounded-2xl w-fit")
+                        select#rental-room(name="P_ID")
+                            option Chọn phòng trọ
+                            each item in phong
+                                option(value=item.P_ID selected=(item.P_ID == idRoom)) #{item.P_TEN}
+
+                   
+                    if(room && room.P_ANH)
+                        img(src=room.P_ANH alt=room.P_TEN class="h-25 w-25 object-cover rounded-md")
+
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Phòng trọ:
+                            span(class="text-n-800 text-sm font-semibold") #{room.P_TEN}
+
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Giá phòng (VND):
+                            span(class="text-n-800 text-sm font-semibold format-price") #{room.P_GIA}
+                        
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Diện tích (m #[sup 2]):
+                            span(class="text-n-800 text-sm font-semibold ") #{room.P_DIENTICH}
+
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Số lượng người ở:
+                            span(class="text-n-800 text-sm font-semibold ") #{room.P_SL}
+
+                        div(class="px-4 flex items-center gap-2")                    
+                            span(class="text-n-500 text-xs") - Mô tả:
+                            span(class="text-n-800 text-sm font-semibold ") #{room.P_MOTA?room.P_MOTA:"_"}
+
+                    div(class="flex items-center gap-2 my-2 font-inter text-lg")
+                        i(class="fa-solid fa-clock").text-p-500
+                        p Thời hạn thuê
+
+                    .form-control_rental                  
+                        label(for="TP_NGAYTHUE") #[span.text-red-500 * ]Ngày thuê:
+                        input(type="Date" id="TP_NGAYTHUE" name="TP_NGAYTHUE" value=thue_phong.TP_NGAYTHUE required)
+
+                    .form-control_rental                  
+                        label(for="TP_NGAY_KETTHUC") #[span.text-red-500 * ]Ngày kết thúc:
+                        div(class="flex items-center gap-2 w-3/4")
+                            input(type="text" name="TP_NGAY_KETTHUC" value=thue_phong.TP_NGAY_KETTHUC readonly required)
+                            select(id="TP_NGAY_KETTHUC" class="font-inter border border-n-500 rounded-xl px-2 py-1")
+                                option(value="") Thời hạn thuê
+                                option(value="0.5") 6 tháng 
+                                option(value="1") 1 năm   
+                                option(value="2") 2 năm    
+
+                    div(class="flex items-center justify-end gap-4 mt-5")
+                        a(href="/admin/rental" class="px-4 py-1 font-semibold font-inter text-base text-gray-50 bg-gray-600 hover:bg-gray-700 rounded-xl") Hủy 
+                        button(class="px-4 py-1 font-semibold font-inter text-base text-p-50 bg-p-500 hover:bg-p-700 rounded-xl") Cập nhật
+                                
+                            

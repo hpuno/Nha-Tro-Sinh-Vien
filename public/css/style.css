@@ -61,6 +61,18 @@
 }
 
 @layer components {
+  .bg-glass-green {
+    background-color: #0a0a0a;
+    background-image: linear-gradient(145deg, #ffffff 0%, #ddede6 100%);
+    background-size: 100% 100%;
+  }
+  .bg-gradient {
+    min-height: 100vh;
+    width: 100%;
+    background-color: #0a0a0a;
+    background-image: linear-gradient(183deg, #ffffff 0%, #e1efe9 100%);
+    background-size: 100% 100%;
+  }
   .text-gradient {
     @apply bg-gradient-to-r from-p-500 to-p-700 text-transparent;
     -webkit-background-clip: text;

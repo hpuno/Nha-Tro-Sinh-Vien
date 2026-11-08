@@ -183,7 +183,7 @@ module.exports.CHANGE_STATUS = async (id, status) => {
   }
 };
 
-module.exports.CHANGE_STATUS = async (id, status, NV_ID) => {
+module.exports.CHANGE_STATUS_NV = async (id, status, NV_ID) => {
   let q = `
   UPDATE THUE_PHONG
   SET TP_TRANGTHAI = ?, NV_ID = ?
@@ -236,6 +236,38 @@ module.exports.SELECT_DETAIL = async (id) => {
 
   try {
     const [data] = await db.query(q, [id]);
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.UPDATE = async (id, data) => {
+  let q = `
+  UPDATE THUE_PHONG
+  SET 
+    P_ID = ?,
+    TP_NGAYTHUE = ?,
+    TP_NGAY_KETTHUC = ?
+  WHERE TP_ID = ?`;
+
+  try {
+    await db.query(q, [data.P_ID, data.TP_NGAYTHUE, data.TP_NGAY_KETTHUC, id]);
+  } catch (error) {
+    throw error;
+  }
+};
+
+module.exports.DB_CONFRIM_RENTAL = async (role) => {
+  let q = `
+  SELECT COUNT(*) AS YEU_CAU_THUE
+  FROM THUE_PHONG TP
+  INNER JOIN PHONG P ON TP.P_ID = P.P_ID
+  WHERE P.NT_ID IN (?)
+  AND TP.TP_TRANGTHAI = 'confirm'`;
+
+  try {
+    const [data] = await db.query(q, [role]);
     return data;
   } catch (error) {
     throw error;
