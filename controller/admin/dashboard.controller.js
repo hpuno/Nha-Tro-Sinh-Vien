@@ -49,7 +49,6 @@ module.exports.index = async (req, res) => {
           : 2;
     });
 
-    console.log(revenueChart);
     res.render("admin/page/dashboard/index", {
       pageTitle: "Trang Dashboard",
       filterMouthYear: filterMouthYear,
