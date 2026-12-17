@@ -2,25 +2,13 @@
 
 Ứng dụng web giúp sinh viên đăng ký thuê phòng, thanh toán hóa đơn và giúp chủ trọ quản lý nhà trọ.
 
-## Chức năng
-
-- **Khách thuê:** đăng ký (OTP qua email), đăng nhập, xem phòng, đăng ký thuê phòng và dịch vụ, xem và thanh toán hóa đơn qua SePay.
-- **Chủ trọ, nhân viên:** quản lý nhà trọ, phòng, khách thuê, dịch vụ; duyệt thuê phòng; ghi chỉ số điện nước; lập hóa đơn; xem thống kê.
-- **Chủ trọ:** quản lý nhân viên, chức vụ và phân quyền.
-
 ## Công nghệ
 
-Node.js, Express, Pug, Tailwind CSS, MySQL, MongoDB, Keycloak, Cloudinary, Nodemailer, SePay.
-
-## Cấu trúc thư mục
-
-| Thư mục                                 | Nội dung                             |
-| --------------------------------------- | ------------------------------------ |
-| `config/`, `server/`                    | Kết nối dịch vụ, gọi API Keycloak    |
-| `router/`, `controller/`, `models/`     | Định tuyến, xử lý nghiệp vụ, dữ liệu |
-| `middleware/`, `validation/`, `helper/` | Xác thực, kiểm tra dữ liệu, tiện ích |
-| `view/`, `public/`                      | Giao diện và tệp tĩnh                |
-
+- **Back end**: Node.js, Express.
+- **Front end**: Pug, Tailwind CSS, JavaScript.
+- **Cơ sở dữ liệu**: MongoDB, MySQL.
+- **Dịch vụ tích hợp**: Cloudinary, Keycloak, Gmail (qua Nodemailer), SePay.
+  
 ## 1. Yêu cầu
 
 Node.js 22 LTS trở lên, MySQL 8, MongoDB, Keycloak 26. Cần tài khoản Cloudinary, Gmail (App Password) và SePay sandbox.
@@ -74,8 +62,6 @@ SEPAY_MERCHANT_ID=
 SEPAY_SECRET_KEY=
 ```
 
-Lưu ý: nếu hệ điều hành đã có biến `USER` (Linux, macOS), dotenv không ghi đè. Hãy chạy `unset USER` trước khi khởi động.
-
 ## 6. Chạy
 
 ```bash
@@ -83,7 +69,8 @@ npm run build
 npm start
 ```
 
-Khách thuê: http://localhost:3000 . Quản trị: http://localhost:3000/admin/auth/signin
+Trang Khách thuê: http://localhost:3000 .
+Trang Quản trị: http://localhost:3000/admin/auth/signin
 
 ## 7. Tạo chủ trọ đầu tiên (sau khi chạy lần đầu)
 
